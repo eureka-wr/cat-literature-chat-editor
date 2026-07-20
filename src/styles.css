@@ -3,9 +3,13 @@
 @tailwind utilities;
 
 :root {
-  color: #172033;
-  background: #f4f1ea;
+  color: #171717;
+  background: #f5f6f7;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
@@ -20,13 +24,79 @@ select {
   font: inherit;
 }
 
-.wechat-scrollbar::-webkit-scrollbar {
-  width: 8px;
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
 }
 
-.wechat-scrollbar::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: #c7cbd1;
+@layer components {
+  .primary-button {
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-md bg-stone-900 px-3 text-sm font-semibold text-white transition-colors hover:bg-stone-700 disabled:cursor-wait disabled:opacity-60;
+  }
+
+  .secondary-button {
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-md border border-stone-300 bg-white px-3 text-sm font-semibold text-stone-800 transition-colors hover:bg-stone-50;
+  }
+
+  .toolbar-button {
+    @apply inline-flex h-8 items-center justify-center gap-1.5 rounded-md border border-stone-300 bg-white px-2.5 text-xs font-medium text-stone-700 transition-colors hover:border-stone-400 hover:bg-stone-50;
+  }
+
+  .tone-button {
+    @apply inline-flex h-7 items-center rounded-md bg-stone-100 px-2.5 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-200;
+  }
+
+  .icon-button {
+    @apply grid h-8 w-8 place-items-center rounded-md border border-transparent text-stone-600 transition-colors hover:border-stone-200 hover:bg-stone-50 disabled:opacity-25;
+  }
+
+  .field {
+    @apply h-10 w-full rounded-md border border-stone-300 bg-white px-3 text-sm outline-none transition-colors focus:border-emerald-600;
+  }
+}
+
+.script-editor {
+  display: block;
+  width: 100%;
+  height: clamp(430px, 58vh, 690px);
+  resize: vertical;
+  border: 0;
+  background: #ffffff;
+  padding: 18px;
+  color: #1c1917;
+  font-size: 15px;
+  line-height: 1.85;
+  outline: none;
+}
+
+.script-editor::placeholder {
+  color: #a8a29e;
+}
+
+.preview-viewport {
+  max-height: min(80vh, 820px);
+  background: #ededed;
+  overscroll-behavior: contain;
+}
+
+.chat-canvas {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+.export-stage {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  z-index: -1;
+  width: 430px;
+  pointer-events: none;
 }
 
 .bubble-tail-left::before,
@@ -47,4 +117,15 @@ select {
 .bubble-tail-right::before {
   right: -4px;
   background: #95ec69;
+}
+
+@media (max-width: 640px) {
+  .script-editor {
+    height: 52vh;
+    min-height: 380px;
+  }
+
+  .preview-viewport {
+    max-height: 72vh;
+  }
 }
